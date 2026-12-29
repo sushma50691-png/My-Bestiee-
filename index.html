@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya · certified annoying legend 🎀</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #1e1a2e 0%, #2a1f3c 45%, #3b2b4a 100%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* dreamy glow + floating sparkle */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 200, 240, 0.15), transparent 40%),
+                  radial-gradient(circle at 90% 70%, rgba(190, 160, 250, 0.2), transparent 45%),
+                  radial-gradient(circle at 40% 80%, rgba(255, 170, 210, 0.1), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* subtle animated sparkles (CSS only) */
+    body::after {
+      content: '✦ ✦ ✦';
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-size: 1.8rem;
+      color: rgba(255, 220, 240, 0.2);
+      letter-spacing: 12px;
+      animation: floatSparkle 8s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatSparkle {
+      0% { opacity: 0.2; transform: translateY(0) scale(1); }
+      100% { opacity: 0.6; transform: translateY(-12px) scale(1.1); }
+    }
+
+    .main-container {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(255, 245, 250, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 210, 235, 0.25);
+      border-radius: 56px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 200, 230, 0.2) inset;
+      position: relative;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    /* decorative hearts */
+    .main-container::before {
+      content: '♡ ♡ ♡';
+      position: absolute;
+      top: -15px;
+      right: 30px;
+      font-size: 2rem;
+      color: rgba(255, 190, 220, 0.5);
+      letter-spacing: 8px;
+      filter: drop-shadow(0 0 6px #ffb6d9);
+      transform: rotate(5deg);
+    }
+
+    h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffe6f0, #ffc0d9, #e7b7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 0 20px rgba(255, 180, 220, 0.5);
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 span {
+      font-size: 2rem;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #ffb3d9;
+      text-shadow: 0 0 15px #ff7eb3;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #d9c7ff;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #ff9acb;
+      padding-left: 18px;
+      opacity: 0.9;
+      text-shadow: 0 0 8px #a07eff;
+    }
+
+    /* roast meter */
+    .roast-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(20, 10, 30, 0.6);
+      border-radius: 100px;
+      padding: 0.6rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #b37bff;
+      box-shadow: 0 0 15px #b37bff55, 0 0 30px #ff9acb33;
+    }
+
+    .roast-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffc8e0;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+    }
+
+    .roast-label i {
+      font-style: normal;
+      font-size: 1.6rem;
+    }
+
+    .meter-bar {
+      flex: 1;
+      height: 12px;
+      background: #2c203a;
+      border-radius: 40px;
+      margin: 0 20px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px #00000055;
+    }
+
+    .meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff7eb3, #ffb86b, #b37bff);
+      border-radius: 40px;
+      transition: width 0.2s ease;
+    }
+
+    .roast-percent {
+      color: #ffe0b0;
+      font-weight: 700;
+      min-width: 50px;
+      text-align: right;
+      text-shadow: 0 0 8px #ffb86b;
+    }
+
+    .start-btn {
+      background: linear-gradient(145deg, #ff9acb, #d67eff);
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.2rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e1025;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 20px -8px #d67eff, 0 0 0 1px #ffb0dd inset;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      margin: 10px 0 20px 0;
+      display: inline-block;
+      border: 1px solid #ffe6f0;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 25px -8px #ff9acb, 0 0 0 2px #ffc8e0 inset;
+    }
+
+    .start-btn:active {
+      transform: scale(0.98);
+    }
+
+    .door-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .door-card {
+      background: rgba(40, 25, 55, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 1.5rem 1.2rem;
+      border: 1px solid #c69eff;
+      box-shadow: 0 15px 25px -10px #00000080, 0 0 0 1px #ffb3d955 inset;
+      transition: all 0.25s ease;
+      color: #f0e6ff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .door-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, #ffb3d920, transparent 70%);
+      pointer-events: none;
+    }
+
+    .door-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: linear-gradient(to right, #ffd9ec, #e2c2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
+    }
+
+    .door-card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #d2c0e6;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .door-card button {
+      background: #3b2b4a;
+      border: 1px solid #c69eff;
+      border-radius: 40px;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      color: #ffe0f0;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+      box-shadow: 0 5px 10px -3px #00000055;
+      width: fit-content;
+    }
+
+    .door-card button:hover {
+      background: #553b6e;
+      border-color: #ffb3d9;
+      box-shadow: 0 0 18px #ff9acb88;
+    }
+
+    .soft-truth {
+      background: linear-gradient(135deg, #2d1e3a, #1f152a);
+      border-radius: 42px;
+      padding: 2rem 2rem;
+      margin-top: 2.5rem;
+      border: 1px solid #ffb3d980;
+      box-shadow: 0 0 40px #d67eff33;
+      position: relative;
+    }
+
+    .soft-truth h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ffd9f0;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .soft-truth h2 i {
+      font-style: normal;
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 10px #ff9acb);
+    }
+
+    .soft-truth .truth-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #ecd9ff;
+      white-space: pre-line;
+      text-shadow: 0 1px 2px #00000040;
+      letter-spacing: 0.2px;
+    }
+
+    .truth-text strong {
+      color: #ffb3d9;
+      font-weight: 600;
+    }
+
+    .survived-badge {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #d9b0ff;
+      border-top: 1px dashed #ff9acb60;
+      padding-top: 1.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .survived-badge span {
+      background: #1e1025;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #b37bff;
+      box-shadow: 0 0 12px #b37bff55;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .main-container {
+        padding: 1.5rem 1rem;
+        border-radius: 36px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .door-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .soft-truth {
+        padding: 1.5rem;
+      }
+
+      .roast-meter {
+        flex-wrap: wrap;
+        gap: 10px;
+        border-radius: 40px;
+        padding: 0.8rem 1rem;
+      }
+
+      .meter-bar {
+        margin: 0 8px;
+        min-width: 120px;
+      }
+    }
+
+    /* accent emoji */
+    .emoji-big {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .click-dare {
+      font-style: italic;
+      color: #ffb0dd;
+      margin-left: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <h1>
+      Priya <span>🎀</span>
+    </h1>
+    <div class="subhead">certified annoying legend · heart-stealer supreme</div>
+
+    <!-- roast meter (interactive but visual only) -->
+    <div class="roast-meter">
+      <div class="roast-label">
+        <i>🔥</i> Roast Meter
+      </div>
+      <div class="meter-bar">
+        <div class="meter-fill" id="meterFill" style="width: 0%;"></div>
+      </div>
+      <div class="roast-percent" id="meterPercent">0%</div>
+    </div>
+
+    <!-- start button -->
+    <button class="start-btn" id="startBtn">start annoying her… if you dare 😏</button>
+    <span class="click-dare">click a button… I dare you 😏</span>
+
+    <!-- doors / trap section -->
+    <div style="margin-top: 2rem;">
+      <h2 style="color: #ffd9f0; font-size: 1.7rem; font-weight: 500; letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px;">
+        <span>🚪</span> The Trap <span style="font-size: 1rem; font-weight: 300; color: #b79ad9;">· where patience is tested</span>
+      </h2>
+    </div>
+
+    <div class="door-grid" id="doorGrid">
+      <!-- door 1 -->
+      <div class="door-card" data-door="1">
+        <h3>Riddle Room</h3>
+        <p>answer 3 annoying questions correctly — or just pretend to, I won't tell.</p>
+        <button class="door-action" data-door="1">enter if you dare</button>
+      </div>
+      <!-- door 2 -->
+      <div class="door-card" data-door="2">
+        <h3>Memory Lane</h3>
+        <p>tap each card — all of them. yes, I know you'll forget one.</p>
+        <button class="door-action" data-door="2">tap tap tap</button>
+      </div>
+      <!-- door 3 -->
+      <div class="door-card" data-door="3">
+        <h3>Button Wall</h3>
+        <p>only ONE button opens the final door. good luck, princess.</p>
+        <button class="door-action" data-door="3">pick wisely</button>
+      </div>
+      <!-- door 4 -->
+      <div class="door-card" data-door="4">
+        <h3>Chaos Chamber</h3>
+        <p>one wrong move and you'll be roasting yourself. just kidding… or am I?</p>
+        <button class="door-action" data-door="4">let's go</button>
+      </div>
+      <!-- door 5 -->
+      <div class="door-card" data-door="5">
+        <h3>Overthinking Station</h3>
+        <p>you've already spent 10 minutes on this door, haven't you?</p>
+        <button class="door-action" data-door="5">stop thinking</button>
+      </div>
+      <!-- door 6 -->
+      <div class="door-card" data-door="6">
+        <h3>The Final Trap</h3>
+        <p>the last door — and yes, it's just as annoying as you.</p>
+        <button class="door-action" data-door="6">click for chaos</button>
+      </div>
+    </div>
+
+    <!-- soft truth section (full heartfelt message about Priya) -->
+    <div class="soft-truth">
+      <h2>
+        <i>🧸</i> The Soft Truth <i>💗</i>
+      </h2>
+      <div class="truth-text">
+        <strong>Priya, you're a person with a genuinely soft heart,</strong> someone who cares deeply about people and often forgets that you deserve the same care in return. You're kind, generous and helpful — whether it's helping someone in need, giving something to beggars or standing beside someone who needs you.
+
+        You've helped me countless times, and I don't think I've properly acknowledged that. You're an overthinker who can spend hours thinking about the smallest things, and sometimes you just disappear or go to sleep when everything becomes overwhelming. You feel things deeply, even when you don't always express them, and I know that people have hurt you despite the kindness you've shown them.
+
+        You aren't someone who intentionally wants to hurt others. Sometimes you're blunt, sometimes unpredictable, and sometimes I genuinely don't understand what's going on inside that little head of yours. Our friendship has its own collection of stupid arguments, unnecessary fights, teasing, roasting, annoying each other and saying random things. We can fight over the most ridiculous things and then return to talking as though absolutely nothing happened.
+
+        One of my memorable experiences with you was celebrating my girlfriend's birthday even when she wasn't present. Someone called her bhabhi, and somehow that became the reason for our little celebration. I was busy performing my so-called hubby duties, and honestly, it was masttt. She didn't even know about that celebration.
+
+        I also remember spending time with you during a phase when I was feeling hurt and disappointed, constantly expecting a message that wasn't coming. There have been moments when I've laughed with you, enjoyed myself, cried, shared my sorrow and simply existed without having to pretend that everything was fine. You've witnessed different versions of me, not just the cheerful one. You've been around during some of my difficult moments, and that is something I genuinely appreciate.
+
+        Maybe we don't always understand each other, maybe we sometimes say things we shouldn't, and maybe our friendship is filled with more nonsense than sensible conversations, but that's part of what makes our interactions memorable. I hope you never lose your generosity, your kindness or that soft-hearted little nature of yours. Don't let people who failed to appreciate your goodness make you believe that being kind is a weakness. You deserve people who care for you just as sincerely as you care for them.
+
+        And thank you for being present in my sorrow, my laughter, my tears and my happiness. You might not realise how much some of these ordinary moments mean to me, but I do.
+      </div>
+    </div>
+
+    <!-- survived badge -->
+    <div class="survived-badge">
+      <span>🧸 you survived all 6 doors. respect.</span>
+      <span>💗 annoying legend forever</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Roast meter functionality
+      const meterFill = document.getElementById('meterFill');
+      const meterPercent = document.getElementById('meterPercent');
+      const startBtn = document.getElementById('startBtn');
+      let currentPercent = 0;
+
+      // Increase roast meter on start button click
+      startBtn.addEventListener('click', function() {
+        // Random increase between 8 and 20
+        const increase = Math.floor(Math.random() * 13) + 8;
+        currentPercent = Math.min(100, currentPercent + increase);
+        meterFill.style.width = currentPercent + '%';
+        meterPercent.textContent = currentPercent + '%';
+
+        // Slight fun animation
+        startBtn.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          startBtn.style.transform = '';
+        }, 120);
+
+        // If reached 100%, change button text
+        if (currentPercent >= 100) {
+          startBtn.textContent = 'roast meter full! you did it 😈';
+          startBtn.disabled = true;
+          startBtn.style.opacity = '0.8';
+          startBtn.style.cursor = 'default';
+        }
+      });
+
+      // Also let door buttons increase the roast meter slightly
+      const doorButtons = document.querySelectorAll('.door-action');
+      doorButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          // Increase roast meter by 3-7%
+          const increase = Math.floor(Math.random() * 5) + 3;
+          currentPercent = Math.min(100, currentPercent + increase);
+          meterFill.style.width = currentPercent + '%';
+          meterPercent.textContent = currentPercent + '%';
+
+          // Change button text to something cheeky
+          const originalText = this.textContent;
+          this.textContent = 'annoyed her 😏';
+          setTimeout(() => {
+            this.textContent = originalText;
+          }, 900);
+
+          // If reached 100%
+          if (currentPercent >= 100 && !startBtn.disabled) {
+            startBtn.textContent = 'roast meter full! you did it 😈';
+            startBtn.disabled = true;
+            startBtn.style.opacity = '0.8';
+            startBtn.style.cursor = 'default';
+          }
+
+          // Disable the button for a moment? no, keep it clickable
+        });
+      });
+
+      // Optional: one door button special (the "only one button" idea – but we make it playful)
+      // We'll make door 3 ("Button Wall") have a little surprise
+      const door3Button = document.querySelector('.door-card[data-door="3"] .door-action');
+      if (door3Button) {
+        door3Button.addEventListener('click', function(e) {
+          // Extra roast
+          currentPercent = Math.min(100, currentPercent + 10);
+          meterFill.style.width = currentPercent + '%';
+          meterPercent.textContent = currentPercent + '%';
+          // Custom text
+          this.textContent = 'wrong button! 😂';
+          setTimeout(() => {
+            this.textContent = 'pick wisely';
+          }, 900);
+
+          if (currentPercent >= 100 && !startBtn.disabled) {
+            startBtn.textContent = 'roast meter full! you did it 😈';
+            startBtn.disabled = true;
+            startBtn.style.opacity = '0.8';
+            startBtn.style.cursor = 'default';
+          }
+        });
+      }
+
+      // Some extra playful noise: hover on door cards changes their border
+      const doorCards = document.querySelectorAll('.door-card');
+      doorCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          card.style.borderColor = '#ffb3d9';
+          card.style.boxShadow = '0 0 25px #ff9acb70, 0 15px 25px -10px #00000080';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.borderColor = '#c69eff';
+          card.style.boxShadow = '0 15px 25px -10px #00000080, 0 0 0 1px #ffb3d955 inset';
+        });
+      });
+
+      // Start with a playful initial state – maybe a small teaser "preparing your chaos..."
+      // We'll just keep it clean.
+    })();
+  </script>
+</body>
+</html>
